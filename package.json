@@ -1,6 +1,6 @@
 {
 	"name": "insight-flex-layout-section",
-	"version": "2.4.46",
+	"version": "2.4.47",
 	"description": "Flex Layout Section, the free nestable layout block for WordPress",
 	"private": true,
 	"scripts": {

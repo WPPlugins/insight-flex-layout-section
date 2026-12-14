@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * Description:       A nestable layout section block for Gutenberg — full-width backgrounds, inner content width, and responsive flow, flex, or grid layouts.
  * Requires at least: 6.4
  * Requires PHP:      7.4
- * Version:           2.4.46
+ * Version:           2.4.47
  * Author:            WPinsight.eu - Bas Buis
  * Author URI:        https://wpinsight.eu/
  * License:           GPL-2.0-or-later
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * @package BbLayoutDiv
  */
 
-define( 'BB_LAYOUT_DIV_VERSION', '2.4.46' );
+define( 'BB_LAYOUT_DIV_VERSION', '2.4.47' );
 
 if ( ! defined( 'BB_LAYOUT_DIV_SUPPORT_URL' ) ) {
 	define( 'BB_LAYOUT_DIV_SUPPORT_URL', 'https://wpinsight.eu/support/' );
