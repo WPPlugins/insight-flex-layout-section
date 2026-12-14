@@ -4,7 +4,7 @@ Tags: gutenberg, layout, flexbox, grid, section
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.4.44
+Stable tag: 2.4.45
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ Yes. Each section can be hidden on desktop, tablet, or mobile. Breakpoints are u
 7. Advanced extra features [pro]
 
 == Changelog ==
+
+= 2.4.45 =
+* The Insight Flex Layout Section block shows after a fresh install. The WPInsight category is registered before the block, and the editor script loads after the WordPress block packages.
 
 = 2.4.44 =
 * Version alignment only.

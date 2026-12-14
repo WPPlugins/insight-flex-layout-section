@@ -4835,7 +4835,34 @@
 		);
 	}
 
+	if ( blocks.getCategories && blocks.setCategories ) {
+		var registeredCategories = blocks.getCategories() || [];
+		var hasWpinsightCategory = false;
+		var categoryIndex;
+		for ( categoryIndex = 0; categoryIndex < registeredCategories.length; categoryIndex++ ) {
+			if (
+				registeredCategories[ categoryIndex ] &&
+				registeredCategories[ categoryIndex ].slug === 'wpinsight'
+			) {
+				hasWpinsightCategory = true;
+				break;
+			}
+		}
+		if ( ! hasWpinsightCategory ) {
+			blocks.setCategories(
+				[
+					{
+						slug: 'wpinsight',
+						title: 'WPInsight',
+					},
+				].concat( registeredCategories )
+			);
+		}
+	}
+
 	registerBlockType( 'bb/layout-div', {
+		title: __( 'Insight Flex Layout Section', 'insight-flex-layout-section' ),
+		category: 'wpinsight',
 		icon: createBlockIcon,
 		edit: function Edit( {
 			attributes,

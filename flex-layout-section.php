@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * Description:       A nestable layout section block for Gutenberg — full-width backgrounds, inner content width, and responsive flow, flex, or grid layouts.
  * Requires at least: 6.4
  * Requires PHP:      7.4
- * Version:           2.4.44
+ * Version:           2.4.45
  * Author:            WPinsight.eu - Bas Buis
  * Author URI:        https://wpinsight.eu/
  * License:           GPL-2.0-or-later
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  * @package BbLayoutDiv
  */
 
-define( 'BB_LAYOUT_DIV_VERSION', '2.4.44' );
+define( 'BB_LAYOUT_DIV_VERSION', '2.4.45' );
 
 if ( ! defined( 'BB_LAYOUT_DIV_SUPPORT_URL' ) ) {
 	define( 'BB_LAYOUT_DIV_SUPPORT_URL', 'https://wpinsight.eu/support/' );
@@ -24,6 +24,8 @@ if ( ! defined( 'BB_LAYOUT_DIV_SUPPORT_URL' ) ) {
 define( 'BB_LAYOUT_DIV_PATH', plugin_dir_path( __FILE__ ) );
 define( 'BB_LAYOUT_DIV_URL', plugin_dir_url( __FILE__ ) );
 define( 'BB_LAYOUT_DIV_FILE', __FILE__ );
+
+require_once BB_LAYOUT_DIV_PATH . 'includes/wpinsight-block-category.php';
 
 /**
  * Load the settings class. Admin screens, or a request that renders a section.
@@ -141,27 +143,6 @@ function bb_layout_div_content_has_block() {
 
 	return false;
 }
-
-/**
- * Block category is only used by the editor and the REST editor.
- *
- * @return void
- */
-function bb_layout_div_load_block_category() {
-	static $loaded = false;
-
-	if ( $loaded ) {
-		return;
-	}
-	if ( ! is_admin() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
-		return;
-	}
-
-	$loaded = true;
-	require_once BB_LAYOUT_DIV_PATH . 'includes/wpinsight-block-category.php';
-}
-add_action( 'init', 'bb_layout_div_load_block_category' );
-add_action( 'rest_api_init', 'bb_layout_div_load_block_category', 0 );
 
 /**
  * Print a section. The render class stays unloaded until this runs.
