@@ -1,0 +1,783 @@
+/**
+ * Layout Div — editor-only styles.
+ * Live layout/gap values are applied via scoped CSS on .bb-layout-div__inner (index.js).
+ * These rules flatten the editor block-list wrapper and reset theme/core margins.
+ *
+ * Note: Gutenberg wraps each inner block in .block-editor-block-list__block — that wrapper
+ * is the actual flex/grid item when .block-editor-block-list__layout uses display:contents.
+ */
+
+.bb-layout-div {
+	position: relative;
+	min-height: 48px;
+	box-sizing: border-box;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks {
+	box-sizing: border-box;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner--theme,
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner--wide,
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner--custom {
+	outline: 1px dashed rgba(0, 124, 186, 0.25);
+	outline-offset: -1px;
+}
+
+/*
+ * Editor DOM: flatten block list wrapper so inner flex/grid applies to block wrappers.
+ * Only when the section has children — empty sections keep a real layout box so
+ * Gutenberg can show drop indicators (List view → canvas drag into empty section).
+ */
+.wp-block-bb-layout-div.bb-layout-div:not(.bb-layout-div--is-empty) > .bb-layout-div__inner.block-editor-inner-blocks > .block-editor-block-list__layout {
+	display: contents !important;
+	gap: unset !important;
+	row-gap: unset !important;
+	column-gap: unset !important;
+}
+
+/* Empty section: keep a droppable inner area (appender + min height). */
+.wp-block-bb-layout-div.bb-layout-div.bb-layout-div--is-empty > .bb-layout-div__inner.block-editor-inner-blocks {
+	min-height: 64px;
+}
+
+.wp-block-bb-layout-div.bb-layout-div.bb-layout-div--is-empty > .bb-layout-div__inner.block-editor-inner-blocks > .block-editor-block-list__layout {
+	display: flex !important;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: center;
+	width: 100%;
+	min-height: 56px;
+	box-sizing: border-box;
+}
+
+/*
+ * Core + classic theme editor-styles center direct .wp-block children unless the
+ * parent is .is-layout-flex / .is-layout-grid (see edit-post/classic.css). The inner
+ * wrapper gets those classes in JS; valign + Buttons rules below override theme defaults.
+ * Per-block child margin resets (incl. push-last :last-child) live in scoped editor CSS.
+ */
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex {
+	flex-wrap: nowrap !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-horizontal > .block-editor-block-list__layout > .block-editor-block-list__block:not([data-type="core/button"]:not(:has([class*="wp-block-button__width"]))) {
+	min-width: 0;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.bb-layout-div--layout-flow,
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-vertical.bb-layout-div--valign-stretch {
+	align-items: stretch !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-vertical.bb-layout-div--valign-top,
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-horizontal.bb-layout-div--valign-top {
+	align-items: flex-start !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-vertical.bb-layout-div--valign-middle,
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-horizontal.bb-layout-div--valign-middle {
+	align-items: center !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-vertical.bb-layout-div--valign-bottom,
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-horizontal.bb-layout-div--valign-bottom {
+	align-items: flex-end !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-vertical.bb-layout-div--valign-top > .block-editor-block-list__layout > .block-editor-block-list__block:not([data-type="core/button"]:not(:has([class*="wp-block-button__width"]))),
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-vertical.bb-layout-div--valign-middle > .block-editor-block-list__layout > .block-editor-block-list__block:not([data-type="core/button"]:not(:has([class*="wp-block-button__width"]))),
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-vertical.bb-layout-div--valign-bottom > .block-editor-block-list__layout > .block-editor-block-list__block:not([data-type="core/button"]:not(:has([class*="wp-block-button__width"]))) {
+	width: auto !important;
+	max-width: 100% !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-vertical.bb-layout-div--valign-stretch > .block-editor-block-list__layout > .block-editor-block-list__block:not([data-type="core/button"]:not(:has([class*="wp-block-button__width"]))),
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex.is-vertical.bb-layout-div--valign-stretch .block-editor-block-list__block > .wp-block-buttons.is-layout-flex {
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+/*
+ * Core sizes this list item with div[data-type="core/button"] { display: table },
+ * and Group / Kadence do not stretch it (Group flex is align-items: center,
+ * a Kadence row is align-items: flex-start). Width stays the inline px.
+ * Percent classes stay on the width rules above.
+ */
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.is-layout-flex > .block-editor-block-list__layout > .block-editor-block-list__block[data-type="core/button"]:not(:has([class*="wp-block-button__width"])) {
+	align-self: flex-start !important;
+	justify-self: start !important;
+}
+
+/* Grid cell stretch is the default. Same exception as flow: no width, core display:table keeps the px. */
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-grid > .block-editor-block-list__layout > .block-editor-block-list__block[data-type="core/button"]:not(:has([class*="wp-block-button__width"])) {
+	align-self: flex-start !important;
+	justify-self: start !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner .wp-block-buttons.is-content-justification-left {
+	justify-content: flex-start !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner .wp-block-buttons.is-content-justification-center {
+	justify-content: center !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner .wp-block-buttons.is-content-justification-right {
+	justify-content: flex-end !important;
+}
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks.bb-layout-div--layout-flex-column > .block-editor-block-list__layout > .block-editor-block-list__block,
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks.bb-layout-div--layout-grid > .block-editor-block-list__layout > .block-editor-block-list__block {
+	overflow-wrap: break-word;
+	word-break: break-word;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks.bb-layout-div--layout-flex-column > .block-editor-block-list__layout > .block-editor-block-list__block:has(> .bb-layout-div.bb-layout-div--nested-section) {
+	width: 100%;
+	max-width: 100%;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks > .block-editor-block-list__layout > .block-editor-block-list__block > .bb-layout-div.bb-layout-div--nested-section {
+	box-sizing: border-box;
+	height: 100%;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks.bb-layout-div--layout-flex-column > .block-editor-block-list__layout > .block-editor-block-list__block > .bb-layout-div.bb-layout-div--nested-section,
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks.bb-layout-div--layout-grid > .block-editor-block-list__layout > .block-editor-block-list__block > .bb-layout-div.bb-layout-div--nested-section {
+	width: 100%;
+}
+
+/* Nested layout sections — dashed outline on the Gutenberg block wrapper. */
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks.bb-layout-div--layout-flow > .block-editor-block-list__layout > .block-editor-block-list__block:has(> .bb-layout-div.bb-layout-div--nested-section),
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks.bb-layout-div--layout-flex-row > .block-editor-block-list__layout > .block-editor-block-list__block:has(> .bb-layout-div.bb-layout-div--nested-section),
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks.bb-layout-div--layout-grid > .block-editor-block-list__layout > .block-editor-block-list__block:has(> .bb-layout-div.bb-layout-div--nested-section) {
+	outline: 1px dashed rgba(0, 124, 186, 0.38);
+	outline-offset: -1px;
+	align-self: stretch;
+	box-sizing: border-box;
+}
+
+/* Flex-row: equal visual slots only while nested sections are still empty. */
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks.bb-layout-div--layout-flex-row > .block-editor-block-list__layout > .block-editor-block-list__block:has(> .bb-layout-div.bb-layout-div--nested-empty) {
+	flex: 1 1 0;
+	min-width: 0;
+	width: auto;
+	max-width: 100%;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks.bb-layout-div--layout-grid > .block-editor-block-list__layout > .block-editor-block-list__block:has(> .bb-layout-div.bb-layout-div--nested-section) {
+	min-width: 0;
+	width: 100%;
+	max-width: 100%;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-grid .wp-block-buttons.is-layout-flex > .block-editor-inner-blocks,
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-grid .wp-block-buttons.is-layout-flex > .block-editor-inner-blocks > .block-editor-block-list__layout {
+	width: 100%;
+	max-width: 100%;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-grid .block-editor-block-list__block:has(> .wp-block-button.wp-block-button__width-25) {
+	width: 25% !important;
+	max-width: 25% !important;
+	flex: 0 0 auto !important;
+	justify-self: start;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-grid .block-editor-block-list__block:has(> .wp-block-button.wp-block-button__width-50) {
+	width: 50% !important;
+	max-width: 50% !important;
+	flex: 0 0 auto !important;
+	justify-self: start;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-grid .block-editor-block-list__block:has(> .wp-block-button.wp-block-button__width-75) {
+	width: 75% !important;
+	max-width: 75% !important;
+	flex: 0 0 auto !important;
+	justify-self: start;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-grid .block-editor-block-list__block:has(> .wp-block-button.wp-block-button__width-100) {
+	width: 100% !important;
+	max-width: 100% !important;
+	flex: 0 0 auto !important;
+	justify-self: start;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-grid .block-editor-block-list__block:has(> .wp-block-button[class*="wp-block-button__width"]) > .wp-block-button {
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+/*
+ * Flex row: the buttons block fills the row. A core % button is that share of
+ * the row, same as in flow. px rules above stay grid-only.
+ */
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-flex-row .block-editor-block-list__block:has(> .wp-block-buttons) {
+	flex: 1 0 auto !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	box-sizing: border-box;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-flex-row .block-editor-block-list__block:has(> .wp-block-buttons) > .wp-block-buttons,
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-flex-row .wp-block-buttons.is-layout-flex > .block-editor-inner-blocks,
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-flex-row .wp-block-buttons.is-layout-flex > .block-editor-inner-blocks > .block-editor-block-list__layout {
+	width: 100%;
+	max-width: 100%;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-flex-row .block-editor-block-list__block:has(> .wp-block-button.wp-block-button__width-25) {
+	width: 25% !important;
+	max-width: 25% !important;
+	flex: 0 0 auto !important;
+	align-self: flex-start !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-flex-row .block-editor-block-list__block:has(> .wp-block-button.wp-block-button__width-50) {
+	width: 50% !important;
+	max-width: 50% !important;
+	flex: 0 0 auto !important;
+	align-self: flex-start !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-flex-row .block-editor-block-list__block:has(> .wp-block-button.wp-block-button__width-75) {
+	width: 75% !important;
+	max-width: 75% !important;
+	flex: 0 0 auto !important;
+	align-self: flex-start !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-flex-row .block-editor-block-list__block:has(> .wp-block-button.wp-block-button__width-100) {
+	width: 100% !important;
+	max-width: 100% !important;
+	flex: 0 0 auto !important;
+	align-self: flex-start !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.bb-layout-div--layout-flex-row .block-editor-block-list__block:has(> .wp-block-button[class*="wp-block-button__width"]) > .wp-block-button {
+	width: 100% !important;
+	max-width: 100% !important;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks:empty::before {
+	content: "";
+	display: block;
+	min-height: 40px;
+}
+
+.bb-layout-div.is-linked {
+	outline: 1px dashed var(--wp-admin-theme-color, #007cba);
+	outline-offset: -1px;
+}
+
+.bb-layout-div__link-indicator {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	z-index: 10;
+	width: 18px;
+	height: 18px;
+	pointer-events: none;
+	opacity: 0.85;
+	background-color: var(--wp-admin-theme-color, #007cba);
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5h-2c0 1.71-1.39 3.1-3.1 3.1-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1 0 1.71-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z'/%3E%3C/svg%3E");
+	mask-size: contain;
+	mask-repeat: no-repeat;
+}
+
+/* Select the nested section itself. Overlay only; does not take layout space. */
+.bb-layout-div__select {
+	position: absolute !important;
+	top: 2px !important;
+	right: 2px !important;
+	left: auto !important;
+	bottom: auto !important;
+	z-index: 12;
+	box-sizing: border-box;
+	display: block;
+	width: 9px !important;
+	height: 9px !important;
+	min-width: 0 !important;
+	min-height: 0 !important;
+	max-width: 9px !important;
+	max-height: 9px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 1px solid #007cba;
+	border-radius: 50%;
+	background: transparent;
+	box-shadow: none;
+	cursor: pointer;
+	opacity: 0;
+	pointer-events: none;
+	line-height: 0;
+	font-size: 0;
+	appearance: none;
+}
+
+.bb-layout-div.bb-layout-div--nested-section:hover > .bb-layout-div__select {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.bb-layout-div.bb-layout-div--nested-section:hover:has(.bb-layout-div--nested-section:hover) > .bb-layout-div__select {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.bb-layout-div--nested-section:has(> .bb-layout-div__link-indicator) > .bb-layout-div__select,
+.bb-layout-div--nested-section:has(> .bb-layout-div__conditional-indicator) > .bb-layout-div__select {
+	right: 26px !important;
+}
+
+.bb-layout-div--nested-section:has(> .bb-layout-div__link-indicator):has(> .bb-layout-div__conditional-indicator) > .bb-layout-div__select {
+	right: 48px !important;
+}
+
+.bb-layout-div-help {
+	margin: 0 0 10px;
+	font-size: 12px;
+	line-height: 1.45;
+	color: #646970;
+}
+
+.bb-layout-div-field-label {
+	margin: 0 0 8px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	color: #1e1e1e;
+}
+
+.bb-layout-div-field-label--with-help {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+.bb-layout-div-layout-help__button.components-button {
+	width: 20px;
+	height: 20px;
+	min-width: 20px;
+	padding: 0;
+	color: #646970;
+}
+
+.bb-layout-div-layout-help__button.components-button svg,
+.bb-layout-div-layout-help__button.components-button .dashicon {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.bb-layout-div-layout-help-popover .components-popover__content {
+	padding: 0;
+}
+
+.bb-layout-div-layout-help__content {
+	width: 240px;
+	max-width: 70vw;
+	padding: 12px 14px;
+}
+
+.bb-layout-div-layout-help__item {
+	margin: 0 0 10px;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.45;
+	text-transform: none;
+	letter-spacing: normal;
+	color: #1e1e1e;
+}
+
+.bb-layout-div-layout-help__item:last-child {
+	margin-bottom: 0;
+}
+
+.bb-layout-div-layout-help__item strong {
+	display: block;
+	margin-bottom: 2px;
+}
+
+.bb-layout-div-device-tabs {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 12px;
+}
+
+.bb-layout-div-device-tabs .components-button {
+	flex: 1;
+	justify-content: center;
+	min-width: 0;
+}
+
+.bb-layout-div-layout-buttons {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.bb-layout-div-layout-buttons--distribution {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.bb-layout-div-layout-buttons .components-button {
+	justify-content: center;
+	width: 100%;
+	min-height: 52px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+}
+
+.bb-layout-div-layout-button__content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	line-height: 1.2;
+}
+
+.bb-layout-div-layout-button__icon {
+	font-size: 18px;
+	line-height: 1;
+}
+
+.bb-layout-div-layout-button__icon svg {
+	display: block;
+	width: 1em;
+	height: 1em;
+}
+
+.bb-layout-div-layout-button__icon-row {
+	display: inline-block;
+	line-height: 1;
+	transform: rotate(-90deg);
+}
+
+.bb-layout-div-layout-button__label {
+	font-size: 11px;
+}
+
+.bb-layout-div-presets {
+	margin: 0 0 16px;
+	padding-top: 4px;
+	border-top: 1px solid #e0e0e0;
+}
+
+.bb-layout-div-field-label--sub {
+	margin-top: 12px;
+}
+
+.bb-layout-div-preset-chips {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.bb-layout-div-preset-chip.components-button {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: flex-start;
+	gap: 6px;
+	width: 100%;
+	min-height: 56px;
+	padding: 8px 6px 6px;
+	height: auto;
+	text-align: center;
+}
+
+.bb-layout-div-preset-chip__bars {
+	display: flex;
+	align-items: stretch;
+	gap: 3px;
+	width: 100%;
+	min-height: 18px;
+}
+
+.bb-layout-div-preset-chip__bar {
+	display: block;
+	min-width: 0;
+	min-height: 18px;
+	border-radius: 4px;
+	background: var(--wp-admin-theme-color, #007cba);
+	opacity: 0.88;
+}
+
+.bb-layout-div-preset-chip__bar--flex {
+	background: rgba(0, 124, 186, 0.06);
+	border: 1.5px dashed rgba(0, 124, 186, 0.62);
+	box-sizing: border-box;
+	opacity: 1;
+}
+
+.bb-layout-div-preset-chip__label {
+	font-size: 10px;
+	line-height: 1.2;
+	color: #1e1e1e;
+}
+
+.bb-layout-div-presets-stacked {
+	margin-top: 4px;
+}
+
+.bb-layout-div-presets-stacked__controls {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.bb-layout-div-presets-stacked__controls .components-base-control {
+	margin-bottom: 0;
+}
+
+.bb-layout-div-presets-stacked__button {
+	justify-content: center;
+}
+
+.components-modal__frame.bb-layout-div-flex-preset-modal {
+	width: min(360px, 90vw);
+	max-width: min(360px, 90vw);
+}
+
+.bb-layout-div-flex-preset-modal__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.bb-layout-div-inner-styles-styles-panel {
+	border-top: 1px solid #e0e0e0;
+	margin-top: 8px;
+	padding-top: 4px;
+}
+
+.bb-layout-div-inner-styles-styles-panel .bb-layout-div-help {
+	margin-top: 0;
+	margin-bottom: 12px;
+}
+
+.bb-layout-div-inner-styles-modal .components-base-control {
+	margin-bottom: 12px;
+}
+
+.bb-layout-div-inner-styles-modal__label {
+	margin: 0 0 8px;
+	font-weight: 600;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks > .block-editor-block-list__layout > .block-list-appender {
+	position: static;
+	width: 100%;
+	margin: 8px 0 0;
+	display: flex;
+	justify-content: center;
+	flex: 0 0 100%;
+	align-self: stretch;
+	flex-basis: 100%;
+	max-width: 100%;
+	grid-column: 1 / -1;
+}
+
+/* Flex-row: keep the inserter compact so empty columns stay visible beside it. */
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks.bb-layout-div--layout-flex-row > .block-editor-block-list__layout > .block-list-appender {
+	flex: 0 0 auto;
+	flex-basis: auto;
+	width: auto;
+	min-width: 48px;
+	max-width: none;
+	margin: 0;
+	align-self: stretch;
+	grid-column: auto;
+}
+
+.wp-block-bb-layout-div.bb-layout-div > .bb-layout-div__inner.block-editor-inner-blocks.bb-layout-div--layout-flex-row.bb-layout-div--wrap > .block-editor-block-list__layout > .block-list-appender {
+	flex: 1 0 100%;
+	flex-basis: 100%;
+	width: 100%;
+	margin: 8px 0 0;
+	grid-column: 1 / -1;
+}
+
+/*
+ * Editor canvas: same content-column contract as style.css.
+ *
+ * Core constrained layout applies to .alignwide (but not .alignfull):
+ *   body .is-layout-constrained > :where(:not(.alignfull)) {
+ *     margin-left/right: auto !important;
+ *     max-width: content-size;
+ *   }
+ * That kills breakout margins without !important, so top-level alignwide stays
+ * trapped in the content column (Ollie editor) while alignfull previews correctly.
+ * Nested sections must keep filling their parent slot — reset below.
+ */
+/*
+ * Alignfull hybrid (matches style.css):
+ * Classic canvas → viewport breakout; .has-global-padding → root-pad bleed.
+ */
+.editor-styles-wrapper .wp-block-bb-layout-div.bb-layout-div.alignfull,
+.block-editor-block-list__layout .wp-block-bb-layout-div.bb-layout-div.alignfull,
+.editor-styles-wrapper .is-root-container > .wp-block-bb-layout-div.bb-layout-div.alignfull,
+.block-editor-block-list__layout.is-root-container > .wp-block-bb-layout-div.bb-layout-div.alignfull,
+body .is-layout-constrained > .wp-block-bb-layout-div.bb-layout-div.alignfull,
+.editor-styles-wrapper .is-layout-constrained > .wp-block-bb-layout-div.bb-layout-div.alignfull {
+	box-sizing: border-box !important;
+	width: var(--global-vw, 100vw) !important;
+	max-width: 100vw !important;
+	margin-left: calc(50% - var(--global-vw, 100vw) / 2) !important;
+	margin-right: calc(50% - var(--global-vw, 100vw) / 2) !important;
+}
+
+.editor-styles-wrapper .has-global-padding .wp-block-bb-layout-div.bb-layout-div.alignfull,
+.block-editor-block-list__layout .has-global-padding .wp-block-bb-layout-div.bb-layout-div.alignfull,
+.editor-styles-wrapper.has-global-padding .wp-block-bb-layout-div.bb-layout-div.alignfull,
+.block-editor-block-list__layout.has-global-padding .wp-block-bb-layout-div.bb-layout-div.alignfull,
+body .has-global-padding .wp-block-bb-layout-div.bb-layout-div.alignfull,
+.has-global-padding .wp-block-bb-layout-div.bb-layout-div.alignfull {
+	box-sizing: border-box !important;
+	width: auto !important;
+	max-width: none !important;
+	margin-left: calc(-1 * var(--wp--style--root--padding-left, 0px)) !important;
+	margin-right: calc(-1 * var(--wp--style--root--padding-right, 0px)) !important;
+}
+
+.editor-styles-wrapper .bb-layout-div .bb-layout-div.alignfull,
+.block-editor-block-list__layout .bb-layout-div .bb-layout-div.alignfull,
+.editor-styles-wrapper .is-root-container .bb-layout-div .bb-layout-div.alignfull,
+body .is-layout-constrained .bb-layout-div .bb-layout-div.alignfull,
+.editor-styles-wrapper .has-global-padding .bb-layout-div .bb-layout-div.alignfull,
+.block-editor-block-list__layout .has-global-padding .bb-layout-div .bb-layout-div.alignfull,
+.has-global-padding .bb-layout-div .bb-layout-div.alignfull {
+	width: 100% !important;
+	max-width: none !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Root-padding compensation: CSS variable only (not block Spacing attributes). */
+.editor-styles-wrapper
+	.wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad:not(
+		.bb-layout-div .bb-layout-div
+	),
+.block-editor-block-list__layout
+	.wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad:not(
+		.bb-layout-div .bb-layout-div
+	),
+.editor-styles-wrapper
+	.is-root-container
+	> .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad,
+.block-editor-block-list__layout.is-root-container
+	> .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad,
+body
+	.is-layout-constrained
+	> .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad,
+.editor-styles-wrapper
+	.is-layout-constrained
+	> .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad {
+	/* Fallback; per-block scoped CSS (!important) owns real L/R values. */
+	padding-left: var(--bb-layout-div-root-pad, 0px);
+	padding-right: var(--bb-layout-div-root-pad, 0px);
+}
+
+/*
+ * Respect .entry-content-wrap is on (class from the editor script).
+ * Bleed with the measured wrapper inset. Do not use 100vw or
+ * --wp--style--root--padding-left; those stay on the rules above.
+ */
+.editor-styles-wrapper .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad.bb-layout-div--respect-entry-wrap,
+.block-editor-block-list__layout .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad.bb-layout-div--respect-entry-wrap,
+.editor-styles-wrapper .is-root-container > .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad.bb-layout-div--respect-entry-wrap,
+.block-editor-block-list__layout.is-root-container > .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad.bb-layout-div--respect-entry-wrap,
+body .is-layout-constrained > .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad.bb-layout-div--respect-entry-wrap,
+.editor-styles-wrapper .is-layout-constrained > .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad.bb-layout-div--respect-entry-wrap,
+.editor-styles-wrapper .has-global-padding .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad.bb-layout-div--respect-entry-wrap,
+.editor-styles-wrapper.has-global-padding .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad.bb-layout-div--respect-entry-wrap,
+.has-global-padding .wp-block-bb-layout-div.bb-layout-div.alignfull.bb-layout-div--compensate-root-pad.bb-layout-div--respect-entry-wrap {
+	box-sizing: border-box !important;
+	width: auto !important;
+	max-width: none !important;
+	margin-left: calc(-1 * var(--bb-layout-div-entry-wrap-pad-left, 0px)) !important;
+	margin-right: calc(-1 * var(--bb-layout-div-entry-wrap-pad-right, 0px)) !important;
+	padding-left: var(--bb-layout-div-entry-wrap-pad-left, 0px) !important;
+	padding-right: var(--bb-layout-div-entry-wrap-pad-right, 0px) !important;
+}
+
+/* Alignwide: canvas-relative (width 100%), cap at wide-size — no viewport units. */
+.editor-styles-wrapper .wp-block-bb-layout-div.bb-layout-div.alignwide,
+.block-editor-block-list__layout .wp-block-bb-layout-div.bb-layout-div.alignwide,
+.editor-styles-wrapper .is-root-container > .wp-block-bb-layout-div.bb-layout-div.alignwide,
+.block-editor-block-list__layout.is-root-container > .wp-block-bb-layout-div.bb-layout-div.alignwide,
+body .is-layout-constrained > .wp-block-bb-layout-div.bb-layout-div.alignwide,
+.editor-styles-wrapper .is-layout-constrained > .wp-block-bb-layout-div.bb-layout-div.alignwide {
+	box-sizing: border-box !important;
+	width: 100% !important;
+	max-width: var(--wp--style--global--wide-size, 1400px) !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.editor-styles-wrapper .bb-layout-div .bb-layout-div.alignwide,
+.block-editor-block-list__layout .bb-layout-div .bb-layout-div.alignwide,
+.editor-styles-wrapper .is-root-container .bb-layout-div .bb-layout-div.alignwide,
+body .is-layout-constrained .bb-layout-div .bb-layout-div.alignwide {
+	width: 100% !important;
+	max-width: none !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+.editor-styles-wrapper .wp-block-bb-layout-div.bb-layout-div:not(.bb-layout-div .bb-layout-div) > .bb-layout-div__inner--theme,
+.editor-styles-wrapper .wp-block-bb-layout-div.bb-layout-div:not(.bb-layout-div .bb-layout-div) > .bb-layout-div__inner--wide,
+.editor-styles-wrapper .wp-block-bb-layout-div.bb-layout-div:not(.bb-layout-div .bb-layout-div) > .bb-layout-div__inner--custom,
+.block-editor-block-list__layout .wp-block-bb-layout-div.bb-layout-div:not(.bb-layout-div .bb-layout-div) > .bb-layout-div__inner--theme,
+.block-editor-block-list__layout .wp-block-bb-layout-div.bb-layout-div:not(.bb-layout-div .bb-layout-div) > .bb-layout-div__inner--wide,
+.block-editor-block-list__layout .wp-block-bb-layout-div.bb-layout-div:not(.bb-layout-div .bb-layout-div) > .bb-layout-div__inner--custom {
+	box-sizing: border-box;
+	width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Overlay link URL field uses the same left and right edges as a TextControl. */
+.bb-layout-div-overlay-link {
+	width: 100%;
+	max-width: 100%;
+}
+
+.bb-layout-div-overlay-link .block-editor-link-control,
+.bb-layout-div-overlay-link .block-editor-link-control .block-editor-url-input,
+.bb-layout-div-overlay-link .block-editor-link-control__search-input {
+	min-width: 0;
+	width: 100%;
+	max-width: 100%;
+}
+
+.bb-layout-div-overlay-link .block-editor-link-control__field {
+	margin: 0;
+}
+
+.bb-layout-div-overlay-link .block-editor-link-control__search-input input[type="text"],
+.bb-layout-div-overlay-link .block-editor-url-input input[type="text"] {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.bb-layout-div-overlay-link .block-editor-link-control__help,
+.bb-layout-div-overlay-link .block-editor-link-control__search-actions,
+.bb-layout-div-overlay-link .block-editor-link-control__preview,
+.bb-layout-div-overlay-link .block-editor-link-control__setting {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.bb-layout-div-overlay-link .block-editor-link-control__search-error {
+	margin-left: 0;
+	margin-right: 0;
+}

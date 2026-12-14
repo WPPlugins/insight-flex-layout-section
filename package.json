@@ -1,0 +1,13 @@
+{
+	"name": "insight-flex-layout-section",
+	"version": "2.4.44",
+	"description": "Flex Layout Section, the free nestable layout block for WordPress",
+	"private": true,
+	"scripts": {
+		"build": "wp-scripts build blocks/layout-div/index.js --output-path=blocks/layout-div/build",
+		"start": "wp-scripts start blocks/layout-div/index.js --output-path=blocks/layout-div/build"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	}
+}

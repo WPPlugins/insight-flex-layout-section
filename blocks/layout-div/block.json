@@ -1,0 +1,224 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bb/layout-div",
+	"version": "2.4.30",
+	"title": "Insight Flex Layout Section",
+	"category": "wpinsight",
+	"icon": {
+		"src": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><circle cx=\"5\" cy=\"5\" r=\"1.1\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"5\" r=\"1.1\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"5\" r=\"1.1\" fill=\"currentColor\"/><circle cx=\"15.5\" cy=\"5\" r=\"1.1\" fill=\"currentColor\"/><circle cx=\"19\" cy=\"5\" r=\"1.1\" fill=\"currentColor\"/><rect x=\"4\" y=\"8.5\" width=\"16\" height=\"7\" rx=\"1.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/><path d=\"M12 8.5v7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/><circle cx=\"5\" cy=\"19\" r=\"1.1\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"19\" r=\"1.1\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"19\" r=\"1.1\" fill=\"currentColor\"/><circle cx=\"15.5\" cy=\"19\" r=\"1.1\" fill=\"currentColor\"/><circle cx=\"19\" cy=\"19\" r=\"1.1\" fill=\"currentColor\"/></svg>"
+	},
+	"description": "A nestable layout section — full-width backgrounds, inner content width, and responsive flow, flex, or grid layouts.",
+	"keywords": [ "div", "container", "layout", "flex", "section", "wrapper" ],
+	"textdomain": "insight-flex-layout-section",
+	"attributes": {
+		"uniqueId": {
+			"type": "string",
+			"default": ""
+		},
+		"contentWidthMode": {
+			"type": "string",
+			"default": "theme",
+			"enum": [ "theme", "wide", "custom", "full" ]
+		},
+		"customContentWidthDesktop": {
+			"type": "string",
+			"default": ""
+		},
+		"customContentWidthTablet": {
+			"type": "string",
+			"default": ""
+		},
+		"customContentWidthMobile": {
+			"type": "string",
+			"default": ""
+		},
+		"linkUrl": {
+			"type": "string",
+			"default": "",
+			"role": "content"
+		},
+		"linkDynamicPreset": {
+			"type": "string",
+			"default": ""
+		},
+		"linkMetaKey": {
+			"type": "string",
+			"default": ""
+		},
+		"linkTarget": {
+			"type": "string",
+			"default": ""
+		},
+		"linkRel": {
+			"type": "string",
+			"default": ""
+		},
+		"bgImageDynamicType": {
+			"type": "string",
+			"default": ""
+		},
+		"bgImageDynamicValue": {
+			"type": "string",
+			"default": ""
+		},
+		"useDynamicBackground": {
+			"type": "boolean",
+			"default": false
+		},
+		"layoutTablet": {
+			"type": "object",
+			"default": {}
+		},
+		"layoutMobile": {
+			"type": "object",
+			"default": {}
+		},
+		"layout": {
+			"type": "object",
+			"default": {
+				"type": "default"
+			}
+		},
+		"hideOnDesktop": {
+			"type": "boolean",
+			"default": false
+		},
+		"hideOnTablet": {
+			"type": "boolean",
+			"default": false
+		},
+		"hideOnMobile": {
+			"type": "boolean",
+			"default": false
+		},
+		"gapVertical": {
+			"type": "string",
+			"default": ""
+		},
+		"gapHorizontal": {
+			"type": "string",
+			"default": ""
+		},
+		"bbAutoSpacingRole": {
+			"type": "string",
+			"default": ""
+		},
+		"removeHorizontalPadding": {
+			"type": "boolean",
+			"default": false
+		},
+		"compensateRootPadding": {
+			"type": "boolean",
+			"default": true
+		},
+		"childWidthDesktop": {
+			"type": "string",
+			"default": ""
+		},
+		"childWidthTablet": {
+			"type": "string",
+			"default": ""
+		},
+		"childWidthMobile": {
+			"type": "string",
+			"default": ""
+		},
+		"childOrderMobile": {
+			"type": "string",
+			"default": ""
+		},
+		"minHeightDesktop": {
+			"type": "string",
+			"default": ""
+		},
+		"minHeightTablet": {
+			"type": "string",
+			"default": ""
+		},
+		"minHeightMobile": {
+			"type": "string",
+			"default": ""
+		},
+		"conditionalEnabled": {
+			"type": "boolean",
+			"default": false
+		},
+		"conditionalType": {
+			"type": "string",
+			"default": ""
+		},
+		"conditionalTaxonomy": {
+			"type": "string",
+			"default": ""
+		},
+		"conditionalTermId": {
+			"type": "number",
+			"default": 0
+		},
+		"conditionalMetaKey": {
+			"type": "string",
+			"default": ""
+		},
+		"conditionalCompare": {
+			"type": "string",
+			"default": "not_empty"
+		},
+		"conditionalValue": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"spacing": {
+			"margin": [ "top", "bottom" ],
+			"padding": true
+		},
+		"color": {
+			"text": false,
+			"link": false,
+			"background": true,
+			"gradients": true,
+			"__experimentalDefaultControls": {
+				"background": true,
+				"gradient": false
+			}
+		},
+		"background": {
+			"backgroundImage": true,
+			"backgroundSize": true,
+			"__experimentalDefaultControls": {
+				"backgroundImage": true
+			}
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true,
+			"__experimentalDefaultControls": {
+				"color": true,
+				"radius": true,
+				"style": true,
+				"width": true
+			}
+		},
+		"dimensions": {
+			"minHeight": false
+		},
+		"layout": false,
+		"interactivity": {
+			"clientNavigation": true
+		}
+	},
+	"usesContext": [ "postId", "postType", "bb-layout-div/layout" ],
+	"providesContext": {
+		"bb-layout-div/layout": "layout"
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./style.css"
+}
